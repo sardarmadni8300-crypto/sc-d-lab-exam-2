@@ -1,0 +1,16 @@
+#include <iostream>
+#include <stdexcept>
+
+int main() {
+    int stock = 10, quantity;
+    std::cin >> quantity;
+    try {
+        if (quantity <= 0)
+            throw std::invalid_argument("Quantity must be positive");
+        if (quantity > stock)
+            throw std::runtime_error("Not enough stock");
+        std::cout << "Remaining stock: " << stock - quantity;
+    }
+    catch (const std::invalid_argument& e) { std::cout << e.what(); }
+    catch (const std::runtime_error& e) { std::cout << e.what(); }
+}
